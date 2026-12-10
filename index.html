@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ecoClean | Ensemble pour des villes plus propres</title>
+
+    <meta name="description" content="ecoClean facilite la collecte et la gestion des déchets au Cameroun et au Congo.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+    /* =========================
+       CONFIGURATION GENERALE
+    ========================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: #ffffff;
+        color: #202820;
+        line-height: 1.6;
+    }
+
+    :root {
+        --vert: #168447;
+        --vert-fonce: #105c35;
+        --orange: #201e1c;
+        --blanc: #ffffff;
+        --gris: #f4f6f3;
+        --texte: #555f57;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    button {
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .section-title {
+        font-family: 'Manrope', sans-serif;
+        font-size: 34px;
+        color: var(--vert-fonce);
+        margin-bottom: 12px;
+    }
+
+    .section-description {
+        color: var(--texte);
+        max-width: 650px;
+        margin-bottom: 40px;
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================= */
+
+    header {
+        background: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    nav {
+        height: 80px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-family: 'Manrope', sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        color: var(--vert-fonce);
+    }
+
+    .logo i {
+        color: var(--vert);
+        margin-right: 5px;
+    }
+
+    .logo span {
+        color: var(--orange);
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .nav-links a:hover {
+        color: var(--vert);
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 13px 22px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 14px;
+        border: none;
+        transition: .3s;
+    }
+
+    .btn-green {
+        background: var(--vert);
+        color: white;
+    }
+
+    .btn-green:hover {
+        background: var(--vert-fonce);
+        transform: translateY(-2px);
+    }
+
+    .btn-orange {
+        background: var(--orange);
+        color: white;
+    }
+
+    .btn-orange:hover {
+        background: #df8422;
+    }
+
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 25px;
+        color: var(--vert-fonce);
+    }
+
+    /* =========================
+       ACCUEIL
+    ========================= */
+
+    .hero {
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        background:
+        linear-gradient(90deg, rgba(5,35,20,.88), rgba(5,35,20,.30)),
+        url("https://dickinson.studioabroad.com/_customtags/ct_Image.cfm?Image_ID=52341")
+        center/cover no-repeat;
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 700px;
+        padding: 100px 0;
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: rgba(255,255,255,.15);
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .hero-label i {
+        color: #83d89d;
+        margin-right: 6px;
+    }
+
+    .hero h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 54px;
+        line-height: 1.2;
+        margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+        color: #8cda9f;
+    }
+
+    .hero p {
+        font-size: 17px;
+        color: #eeeeee;
+        max-width: 590px;
+        margin-bottom: 30px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero .btn {
+        padding: 16px 25px;
+    }
+
+    .btn-outline {
+        border: 1px solid white;
+        color: white;
+        background: transparent;
+    }
+
+    .btn-outline:hover {
+        background: white;
+        color: var(--vert-fonce);
+    }
+
+    /* =========================
+       PETIT BANDEAU
+    ========================= */
+
+    .stats {
+        background: var(--vert-fonce);
+        color: white;
+        padding: 30px 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        text-align: center;
+        gap: 20px;
+    }
+
+    .stats h3 {
+        font-size: 25px;
+        color: #a4e2b3;
+    }
+
+    .stats p {
+        font-size: 13px;
+    }
+
+    /* =========================
+       SERVICES
+    ========================= */
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .service-card {
+        background: white;
+        border: 1px solid #e9eee9;
+        padding: 30px;
+        border-radius: 10px;
+        transition: .3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    .service-icon {
+        width: 58px;
+        height: 58px;
+        background: #e7f5eb;
+        color: var(--vert);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .service-card p {
+        color: var(--texte);
+        font-size: 14px;
+    }
+
+    /* =========================
+       COMMENT CA MARCHE
+    ========================= */
+
+    .how {
+        background: var(--gris);
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+    }
+
+    .step {
+        background: white;
+        padding: 28px 20px;
+        border-radius: 9px;
+    }
+
+    .step-number {
+        background: var(--vert);
+        color: white;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .step h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .step p {
+        font-size: 14px;
+        color: var(--texte);
+    }
+
+    /* =========================
+       PARTICULIERS / ENTREPRISES
+    ========================= */
+
+    .audience-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .audience-card {
+        min-height: 340px;
+        border-radius: 12px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: white;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .audience-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,.85));
+    }
+
+    .audience-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .audience-card h3 {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .audience-card p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .individual {
+        background-image: url("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80");
+    }
+
+    .business {
+        background-image: url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80");
+    }
+
+    /* =========================
+       NOS VILLES
+    ========================= */
+
+    .cities {
+        background: var(--gris);
+    }
+
+    .cities-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .city-card {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    .city-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s;
+    }
+
+    .city-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .city-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,.8));
+    }
+
+    .city-info {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        color: white;
+        z-index: 2;
+    }
+
+    .city-info h3 {
+        font-size: 22px;
+    }
+
+    .city-info p {
+        font-size: 12px;
+    }
+
+    /* =========================
+       ENGAGEMENT
+    ========================= */
+
+    .engagement {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    .engagement img {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .engagement-list {
+        list-style: none;
+        margin: 25px 0;
+    }
+
+    .engagement-list li {
+        margin-bottom: 14px;
+        color: var(--texte);
+    }
+
+    .engagement-list i {
+        color: var(--vert);
+        margin-right: 10px;
+    }
+
+    /* =========================
+       TEMOIGNAGES
+    ========================= */
+
+    .testimonials {
+        background: var(--gris);
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        border-left: 4px solid var(--vert);
+    }
+
+    .testimonial-card p {
+        color: var(--texte);
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+
+    .testimonial-card h4 {
+        color: var(--vert-fonce);
+    }
+
+    /* =========================
+       CONTACT / APPEL
+    ========================= */
+
+    .cta {
+        background: var(--vert-fonce);
+        color: white;
+        text-align: center;
+        padding: 75px 20px;
+    }
+
+    .cta h2 {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .cta p {
+        margin-bottom: 25px;
+        color: #e1eee4;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        background: #10251a;
+        color: white;
+        padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 35px;
+        margin-bottom: 40px;
+    }
+
+    .footer-about p {
+        color: #bdc9c0;
+        font-size: 14px;
+        margin-top: 15px;
+        max-width: 300px;
+    }
+
+    footer h4 {
+        margin-bottom: 20px;
+        color: white;
+    }
+
+    footer ul {
+        list-style: none;
+    }
+
+    footer li {
+        margin-bottom: 12px;
+        color: #bdc9c0;
+        font-size: 14px;
+    }
+
+    footer a:hover {
+        color: #8cda9f;
+    }
+
+    .socials {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .socials a {
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #244431;
+        border-radius: 50%;
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid #304638;
+        color: #bdc9c0;
+        font-size: 13px;
+    }
+
+    /* =========================
+       FORMULAIRE DE COLLECTE
+    ========================= */
+
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.65);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 520px;
+        padding: 35px;
+        border-radius: 12px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+
+    .modal-header h2 {
+        color: var(--vert-fonce);
+    }
+
+    .close-modal {
+        border: none;
+        background: none;
+        font-size: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #dce3dc;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        background: var(--vert);
+        color: white;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .submit-btn:hover {
+        background: var(--vert-fonce);
+    }
+
+    /* =========================
+       MESSAGE
+    ========================= */
+
+    .toast {
+        display: none;
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: var(--vert-fonce);
+        color: white;
+        padding: 18px 25px;
+        border-radius: 8px;
+        z-index: 3000;
+        box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    .toast.show {
+        display: block;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media(max-width: 900px) {
+
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            flex-direction: column;
+            padding: 25px;
+            gap: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,.08);
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-buttons {
+            display: none;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cities-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .steps {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero h1 {
+            font-size: 43px;
+        }
+    }
+
+    @media(max-width: 600px) {
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .hero {
+            min-height: 560px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+        }
+
+        .hero p {
+            font-size: 15px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .services-grid,
+        .steps,
+        .audience-grid,
+        .cities-grid,
+        .engagement,
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-title {
+            font-size: 28px;
+        }
+
+        .audience-card {
+            min-height: 300px;
+        }
+
+        .cta h2 {
+            font-size: 27px;
+        }
+
+        .modal-content {
+            padding: 22px;
+        }
+    }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="container">
+
+        <nav>
+
+            <a href="#accueil" class="logo">
+                <i class="fa-solid fa-leaf"></i>eco<span>Clean</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Nos services</a></li>
+                <li><a href="#fonctionnement">Comment ça marche</a></li>
+                <li><a href="#villes">Nos villes</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+            <div class="nav-buttons">
+
+                <button class="btn btn-green" onclick="openModal()">
+                    Demander une collecte
+                </button>
+
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ACCUEIL -->
+
+<section class="hero" id="accueil">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <i class="fa-solid fa-leaf"></i>
+                Une initiative pour des villes plus propres
+            </div>
+
+            <h1>
+                Ensemble, construisons des
+                <span>villes plus propres.</span>
+            </h1>
+
+            <p>
+                Avec ecoClean, gérez vos déchets simplement.
+                Programmez vos collectes et participez à la
+                construction d'un environnement plus sain
+                au Cameroun et au Congo.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-green" onclick="openModal()">
+                    Programmer une collecte
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <a href="#services" class="btn btn-outline">
+                    Découvrir nos services
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BANDEAU -->
+
+<section class="stats">
+
+    <div class="container">
+
+        <div class="stats-grid">
+
+            <div>
+                <h3>Particuliers</h3>
+                <p>Des solutions pour chaque foyer</p>
+            </div>
+
+            <div>
+                <h3>Entreprises</h3>
+                <p>Une gestion adaptée aux professionnels</p>
+            </div>
+
+            <div>
+                <h3>Écologie</h3>
+                <p>Un engagement pour notre environnement</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+    <div class="container">
+
+        <h2 class="section-title">Nos services</h2>
+
+        <p class="section-description">
+            Des solutions simples et accessibles pour améliorer
+            la collecte et la gestion des déchets dans nos villes.
+        </p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-trash"></i>
+                </div>
+
+                <h3>Collecte ménagère</h3>
+
+                <p>
+                    Organisez le ramassage des déchets
+                    directement depuis votre domicile.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+
+                <h3>Collecte pour entreprises</h3>
+
+                <p>
+                    Des solutions adaptées aux bureaux,
+                    commerces, hôtels et grandes entreprises.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+
+                <h3>Recyclage</h3>
+
+                <p>
+                    Encouragez le tri et la valorisation
+                    des déchets recyclables.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <h3>Collecte programmée</h3>
+
+                <p>
+                    Choisissez une date pour organiser
+                    votre prochaine collecte.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <h3>Localisation</h3>
+
+                <p>
+                    Indiquez précisément le lieu où
+                    les déchets doivent être récupérés.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h3>Suivi des collectes</h3>
+
+                <p>
+                    Consultez l'évolution de vos demandes
+                    et gardez un historique de vos collectes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FONCTIONNEMENT -->
+
+<section class="section how" id="fonctionnement">
+
+    <div class="container">
+
+        <h2 class="section-title">Comment ça marche ?</h2>
+
+        <p class="section-description">
+            Quatre étapes pour organiser facilement
+            le ramassage de vos déchets.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">01</div>
+
+                <h3>Créez votre demande</h3>
+
+                <p>
+                    Remplissez le formulaire de collecte.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">02</div>
+
+                <h3>Indiquez votre adresse</h3>
+
+                <p>
+                    Précisez votre ville et votre quartier.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">03</div>
+
+                <h3>Choisissez une date</h3>
+
+                <p>
+                    Sélectionnez le jour souhaité.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">04</div>
+
+                <h3>Suivez votre collecte</h3>
+
+                <p>
+                    Consultez l'évolution de votre demande.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PUBLICS -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">Nos solutions pour tous</h2>
+
+        <p class="section-description">
+            Que vous soyez un particulier ou une entreprise,
+            ecoClean vous accompagne.
+        </p>
+
+        <div class="audience-grid">
+
+            <div class="audience-card individual">
+
+                <h3>Pour les particuliers</h3>
+
+                <p>
+                    Organisez la collecte de vos déchets
+                    ménagers sans vous déplacer.
+                </p>
+
+                <div>
+                    <button class="btn btn-orange" onclick="openModal()">
+                        Faire une demande
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="audience-card business">
+
+                <h3>Pour les entreprises</h3>
+
+                <p>
+                    Des solutions de gestion des déchets
+                    pour les structures professionnelles.
+                </p>
+
+                <div>
+                    <button class="btn btn-green" onclick="openModal('Entreprise')">
+                        Service entreprise
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VILLES -->
+
+<section class="section cities" id="villes">
+
+    <div class="container">
+
+        <h2 class="section-title">Nos villes, notre engagement</h2>
+
+        <p class="section-description">
+            Du Cameroun au Congo, nous croyons en des
+            communautés engagées pour un environnement plus sain.
+        </p>
+
+        <div class="cities-grid">
+
+
+            <div class="city-card">
+
+                <img
+                src="https://dickinson.studioabroad.com/_customtags/ct_Image.cfm?Image_ID=52341"
+                alt="Vue urbaine de Yaoundé"
+                loading="lazy">
+
+                <div class="city-info">
+                    <h3>Yaoundé</h3>
+                    <p>Cameroun</p>
+                </div>
+
+            </div>
+
+
+            <div class="city-card">
+
+                <img
+                src="https://www.voyages-d-affaires.com/wp-content/uploads/2020/11/douala-rue.jpg"
+                alt="Rue animée de Douala"
+                loading="lazy">
+
+                <div class="city-info">
+                    <h3>Douala</h3>
+                    <p>Cameroun</p>
+                </div>
+
+            </div>
+
+
+            <div class="city-card">
+
+                <img
+                src="https://www.urbaplan.ch/wp-content/uploads/2019/10/capture-decran-2019-08-26-a-12.18.16.png"
+                alt="Panorama de Brazzaville"
+                loading="lazy">
+
+                <div class="city-info">
+                    <h3>Brazzaville</h3>
+                    <p>République du Congo</p>
+                </div>
+
+            </div>
+
+
+            <div class="city-card">
+
+                <img
+                src="https://www.campusmer.fr/preview/4376/w1280m/Pointe_noire-Congo_credit-Molopipi_LulusseFlickr.jpeg"
+                alt="Vue aérienne de Pointe-Noire"
+                loading="lazy">
+
+                <div class="city-info">
+                    <h3>Pointe-Noire</h3>
+                    <p>République du Congo</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENGAGEMENT ECOLOGIQUE -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="engagement">
+
+            <div>
+
+                <h2 class="section-title">
+                    Une ville propre commence par un geste responsable.
+                </h2>
+
+                <p class="section-description">
+
+                    La gestion des déchets est un défi collectif.
+                    Chaque citoyen, chaque entreprise et chaque
+                    organisation peut contribuer à préserver
+                    notre environnement.
+
+                </p>
+
+                <ul class="engagement-list">
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Réduire les déchets abandonnés.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Encourager le recyclage.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Sensibiliser les populations.
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Préserver nos villes et nos quartiers.
+                    </li>
+
+                </ul>
+
+                <a href="#contact" class="btn btn-green">
+                    Nous contacter
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <img
+                src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=80"
+                alt="Tri et recyclage des déchets"
+                loading="lazy">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TEMOIGNAGES -->
+
+<section class="section testimonials">
+
+    <div class="container">
+
+        <h2 class="section-title">Ils nous font confiance</h2>
+
+        <p class="section-description">
+            La propreté de nos villes est une responsabilité partagée.
+        </p>
+
+        <div class="services-grid">
+
+            <div class="testimonial-card">
+
+                <p>
+                    "Une plateforme qui pourrait vraiment faciliter
+                    l'organisation de la collecte des déchets dans
+                    nos quartiers."
+                </p>
+
+                <h4>Particulier</h4>
+
+                <small>Yaoundé, Cameroun</small>
+
+            </div>
+
+
+            <div class="testimonial-card">
+
+                <p>
+                    "La gestion des déchets est importante
+                    pour les entreprises. Une solution numérique
+                    serait très utile."
+                </p>
+
+                <h4>Responsable d'entreprise</h4>
+
+                <small>Douala, Cameroun</small>
+
+            </div>
+
+
+            <div class="testimonial-card">
+
+                <p>
+                    "Encourager le recyclage et la propreté
+                    est essentiel pour l'avenir de nos villes."
+                </p>
+
+                <h4>Citoyen engagé</h4>
+
+                <small>Brazzaville, Congo</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- APPEL A L'ACTION -->
+
+<section class="cta" id="contact">
+
+    <div class="container">
+
+        <h2>Ensemble, faisons la différence.</h2>
+
+        <p>
+            Rejoignez ecoClean et participez à la transformation
+            de nos villes.
+        </p>
+
+        <button class="btn btn-orange" onclick="openModal()">
+            Programmer une collecte
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+
+                <a href="#accueil" class="logo" style="color:white;">
+                    <i class="fa-solid fa-leaf"></i>eco<span>Clean</span>
+                </a>
+
+                <p>
+                    Une plateforme numérique dédiée à la gestion
+                    et à la collecte des déchets au Cameroun
+                    et au Congo.
+                </p>
+
+                <div class="socials">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h4>Navigation</h4>
+
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#villes">Nos villes</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>Nos services</h4>
+
+                <ul>
+                    <li>Collecte ménagère</li>
+                    <li>Collecte entreprise</li>
+                    <li>Recyclage</li>
+                    <li>Suivi des collectes</li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>CONTACT:<a href="http://wa.me/242064898141">064898141</a></h4>
+
+                <ul>
+                    <li>Cameroun</li>
+                    <li>République du Congo</li>
+                    <li><a href="mailto:moussokipeter73@gmail.com">contact@ecoclean.com</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 ecoClean. Tous droits réservés.
+
+            Ensemble pour un environnement plus propre.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- FORMULAIRE DE COLLECTE -->
+
+<div class="modal" id="collectModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Demander une collecte</h2>
+
+            <button class="close-modal" onclick="closeModal()">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="collectForm" action="traiter_collecte.php" method="POST"></form>
+
+            <div class="form-group">
+
+                <label for="nom">Nom complet</label>
+
+                <input type="text" id="nom" required
+                placeholder="Votre nom">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="telephone">Téléphone</label>
+
+                <input type="tel" id="telephone" required
+                placeholder="Votre numéro">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="client">Type de client</label>
+
+                <select id="client" required>
+
+                    <option value="">Choisir</option>
+
+                    <option>Particulier</option>
+
+                    <option>Entreprise</option>
+
+                    <option>Commerce</option>
+
+                    <option>Administration</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="ville">Ville</label>
+
+                <select id="ville" required>
+
+                    <option value="">Choisir votre ville</option>
+
+                    <option>Yaoundé</option>
+
+                    <option>Douala</option>
+
+                    <option>Bafoussam</option>
+
+                    <option>Brazzaville</option>
+
+                    <option>Pointe-Noire</option>
+
+                    <option>Autre</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="adresse">Adresse de collecte</label>
+
+                <input type="text" id="adresse" required
+                placeholder="Quartier, rue, repère...">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="dechet">Type de déchets</label>
+
+                <select id="dechet" required>
+
+                    <option value="">Choisir</option>
+
+                    <option>Déchets ménagers</option>
+
+                    <option>Déchets plastiques</option>
+
+                    <option>Déchets alimentaires</option>
+
+                    <option>Déchets industriels</option>
+
+                    <option>Autres</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="date">Date souhaitée</label>
+
+                <input type="date" id="date" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="details">Informations supplémentaires</label>
+
+                <textarea id="details"
+                placeholder="Précisez votre demande..."></textarea>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+                Envoyer ma demande
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- MESSAGE DE CONFIRMATION -->
+
+<div class="toast" id="toast">
+    Votre demande de démonstration a été enregistrée !
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // MENU MOBILE
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function() {
+
+        navLinks.classList.toggle("active");
+
+        const icon = menuToggle.querySelector("i");
+
+        icon.classList.toggle("fa-bars");
+
+        icon.classList.toggle("fa-xmark");
+
+    });
+
+
+    // FERMER LE MENU APRES UN CLIC
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            navLinks.classList.remove("active");
+
+        });
+
+    });
+
+
+    // OUVRIR LE FORMULAIRE
+
+    function openModal(type = "") {
+
+        document.getElementById("collectModal")
+        .classList.add("active");
+
+        if(type === "Entreprise") {
+
+            document.getElementById("client").value = "Entreprise";
+
+        }
+
+    }
+
+
+    // FERMER LE FORMULAIRE
+
+    function closeModal() {
+
+        document.getElementById("collectModal")
+        .classList.remove("active");
+
+    }
+
+
+    // FERMER EN CLIQUANT A L'EXTERIEUR
+
+    document.getElementById("collectModal")
+    .addEventListener("click", function(event) {
+
+        if(event.target === this) {
+
+            closeModal();
+
+        }
+
+    });
+
+
+    // DATE MINIMUM = AUJOURD'HUI
+
+    const dateInput = document.getElementById("date");
+
+    const today = new Date();
+
+    const dateLocale = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInput.min = dateLocale;
+
+
+    // TRAITEMENT DEMONSTRATION DU FORMULAIRE
+
+    document.getElementById("collectForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const demande = {
+
+            nom: document.getElementById("nom").value,
+
+            telephone: document.getElementById("telephone").value,
+
+            client: document.getElementById("client").value,
+
+            ville: document.getElementById("ville").value,
+
+            adresse: document.getElementById("adresse").value,
+
+            dechet: document.getElementById("dechet").value,
+
+            date: document.getElementById("date").value,
+
+            details: document.getElementById("details").value
+
+        };
+
+
+        console.log("Demande de collecte :", demande);
+
+
+        // MESSAGE DE CONFIRMATION
+
+        closeModal();
+
+        const toast = document.getElementById("toast");
+
+        toast.classList.add("show");
+
+        setTimeout(function() {
+
+            toast.classList.remove("show");
+
+        }, 4000);
+
+
+        // VIDER LE FORMULAIRE
+
+        this.reset();
+
+    });
+
+
+</script>
+
+</body>
+
+</html>
